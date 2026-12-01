@@ -42,7 +42,7 @@ function Register() {
   async function handleSubmit(event) {
     event.preventDefault();
     if (values.password.length < 8) return setError('Password must be at least 8 characters.');
-    if (!/^\+?[0-9 ]{7,20}$/.test(values.phone)) return setError('Enter a valid phone number, e.g. +234 803 555 0142.');
+    if (!/^\+?[0-9 ]{7,20}$/.test(values.phone)) return setError('Enter a valid phone number, e.g. +234 703 589 5527.');
     setSaving(true);
     setError('');
     // Only send the fields that apply to this role.

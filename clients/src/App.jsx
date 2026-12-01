@@ -16,6 +16,7 @@ import DoctorDashboard from './pages/Dashboards/DoctorDashboard'
 import { useAuth } from './context/AuthContext'
 import ProtectedRoute  from "./components/ProtectedRoute"
 import DashboardLayout from './pages/Dashboards/layout/DashboardLayout.jsx'
+import "./App.css";
 
 function DashboardRedirect() {
   const {user} = useAuth();

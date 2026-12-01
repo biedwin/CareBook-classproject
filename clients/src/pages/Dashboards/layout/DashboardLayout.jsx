@@ -18,6 +18,7 @@ import { FaChartLine } from "react-icons/fa6";
 import logoOnDark from "../../../assets/logo/logo-on-dark.svg"
 import { MdLogout } from "react-icons/md";
 import { useAuth } from '../../../context/AuthContext';
+import Avatar from '../../../components/Avatar';
 
 const ASIDEMENUS = {
     patient: {
@@ -91,10 +92,18 @@ function DashboardLayout({role}) {
                 })
             }
             </nav>
-            <button className="dash-logout" onClick={logout}>
+            <div className="dash-me">
+               {role === 'doctor' ? (<Avatar name={user.name} color={"blue"}/>):(<Avatar name={user.name} color={"orange"}/>)}
+                <div className="dash-me-text">
+                    <strong>{role === 'doctor' ? `Dr ${user.name}` : user.name}</strong>
+                    <span>{ROLE_LABEL[role]}</span>
+                </div>
+                <button className="dash-logout" onClick={logout} title='logout'>
                 <MdLogout />
                 <span className="sr-only">Log out</span>
             </button>
+            </div>
+            
         </aside>
         <main className="dash-main">
 
