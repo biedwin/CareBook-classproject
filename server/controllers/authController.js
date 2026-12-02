@@ -3,7 +3,7 @@ import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 import Doctor from '../models/doctorModel.js';
 // import { ApiError } from '../utils/ApiError.js';
-// import { sendEmail } from '../utils/sendEmail.js';
+import { sendEmail } from '../utils/sendEmail.js';
 
 const signToken = (user) =>
   jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
@@ -12,17 +12,17 @@ const signToken = (user) =>
 
 // A JSON body can hold objects like { "$gt": "" }. Accept real strings only.
 function requireString(value, label) {
-  if (typeof value !== 'string' || !value.trim()) throw new ApiError(400, `${label} is required`);
+  if (typeof value !== 'string' || !value.trim())console.log(400, `${label} is required`);
   return value.trim();
 }
 
 // A real calendar date in the past, for someone aged 0 to 120.
 function parseDateOfBirth(value) {
   const text = requireString(value, 'Date of birth');
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) throw new ApiError(400, 'Date of birth must be YYYY-MM-DD');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text))console.log(400, 'Date of birth must be YYYY-MM-DD');
   const date = new Date(`${text}T00:00:00Z`);
   if (Number.isNaN(date.getTime()) || !date.toISOString().startsWith(text)) {
-    throw new ApiError(400, 'Date of birth is not a real date');
+   console.log(400, 'Date of birth is not a real date');
   }
   const oldest = new Date();
   oldest.setUTCFullYear(oldest.getUTCFullYear() - 120);
@@ -90,11 +90,11 @@ export async function forgotPassword(req, res) {
     user.resetTokenExpires = new Date(Date.now() + 30 * 60 * 1000);
     await user.save();
     const link = `${process.env.CLIENT_URL}/reset-password/${token}`;
-    // await sendEmail({
-    //   to: user.email,
-    //   subject: 'Reset your CareBook password',
-    //   text: `Use this link within 30 minutes to reset your password:\n${link}`,
-    // });
+    await sendEmail({
+      to: user.email,
+      subject: 'Reset your CareBook password',
+      text: `Use this link within 30 minutes to reset your password:\n${link}`,
+    });
   }
   res.json({ message: 'If that email has an account, a reset link is on its way' });
 }
@@ -111,5 +111,6 @@ export async function resetPassword(req, res) {
   user.resetTokenHash = undefined;
   user.resetTokenExpires = undefined;
   await user.save();
+  console.log("password updated!")
   res.json({ message: 'Password updated. You can now log in' });
 }

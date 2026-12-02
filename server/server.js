@@ -9,7 +9,7 @@ const app = express();
 const PORT = process.env.PORT || 8000;
 
 app.use(cors({
-    origin: process.env.CLIENTS_URL || 'http://loalhost:5173'
+    origin: process.env.CLIENT_URL || 'http://loalhost:5173'
 }));
 
 app.use(express.json());

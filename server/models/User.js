@@ -17,7 +17,7 @@ const userSchema = new mongoose.Schema(
         role: {type: String, enum: ['patient', 'doctor', 'admin'], default: 'patient'},
         active: {type: Boolean, default: true},
         resetTokenHash: {type: String, select: false},
-        resetTokenExpress: {type: String, select: false},
+        resetTokenExpires: {type: String, select: false},
 
     },
     {timestamps: true},

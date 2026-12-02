@@ -1,5 +1,5 @@
 
-import './App.css'
+import './App.css';
 import { Routes, Route, Navigate, Outlet} from 'react-router-dom'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
@@ -16,7 +16,7 @@ import DoctorDashboard from './pages/Dashboards/DoctorDashboard'
 import { useAuth } from './context/AuthContext'
 import ProtectedRoute  from "./components/ProtectedRoute"
 import DashboardLayout from './pages/Dashboards/layout/DashboardLayout.jsx'
-import "./App.css";
+
 
 function DashboardRedirect() {
   const {user} = useAuth();
@@ -47,7 +47,7 @@ return (
           <Route path='/login' element={<Login />} />
           <Route path='/register' element={<Register />} />
           <Route path='/forgot-password' element={<ForgotPassword />} />
-          <Route path='/reset-password' element={<ResetPassword />} />
+          <Route path='/reset-password/:token' element={<ResetPassword />} />
 
           {/* Requires sign-in, then redirects the user to their role dashboard */}
           <Route element={<ProtectedRoute />}>
