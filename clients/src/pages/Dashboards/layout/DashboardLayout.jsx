@@ -1,5 +1,5 @@
 import React from 'react'
-import {Link, NavLink} from "react-router-dom"
+import {Link, NavLink, Outlet} from "react-router-dom"
 import logo from "../../../assets/logo/logo.svg"
 import { useState } from 'react'
 import { IoClose } from "react-icons/io5";
@@ -106,7 +106,7 @@ function DashboardLayout({role}) {
             
         </aside>
         <main className="dash-main">
-
+            <Outlet/>
         </main>
     </div>
   )

@@ -10,7 +10,7 @@ export function AuthProvider({children}) {
     const [user, setUser] = useState(null);
 
     //loading stays true while a saved token is being verified with the server.
-    const [loading, setLoading] =useState(Boolean(localStorage.getItem('token')));
+    const [loading, setLoading] = useState(Boolean(localStorage.getItem('token')));
 
     //If  a tokenexists, it asks the server for the matching user account.
     //Invalid or expired tokens are removed; loading stops when validation ends.

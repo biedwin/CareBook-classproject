@@ -11,7 +11,7 @@ import DoctorProfile from './pages/DoctorProfile'
 import ForgotPassword from './pages/ForgotPassword'
 import HomePage from './pages/Home'
 import AdminDashboard from './pages/Dashboards/AdminDashboard'
-import PatientDashboard from './pages/Dashboards/PatientDashboard'
+import  { PatientAppointments, PatientNotes, PatientOverview, PatientPayments } from './pages/Dashboards/PatientDashboard.jsx'
 import DoctorDashboard from './pages/Dashboards/DoctorDashboard'
 import { useAuth } from './context/AuthContext'
 import ProtectedRoute  from "./components/ProtectedRoute"
@@ -29,9 +29,8 @@ function PublicLayout() {
     <Header />
     <main className="container">
       <Outlet />
-      <Footer />
     </main>
-
+    <Footer />
     </>
   );
 }
@@ -62,9 +61,11 @@ return (
         {/* Restricts all patient dashboard pages to users with the patient role. */}
         <Route element={<ProtectedRoute roles={['patient']} />}>
           <Route path='/patient' element={<DashboardLayout role='patient' />}>
-
+             <Route index element={<PatientOverview />}/>
+             <Route path="appointmenst" element={<PatientAppointments />}/>
+             <Route path="notes"element={<PatientNotes/>}/>
+             <Route path="payments" element={<PatientPayments />}/>
           </Route>
-
         </Route>
 
         {/* Restricts all doctor dashboard pages to users with the doctor role. */}
@@ -77,15 +78,15 @@ return (
 
         {/* Restricts all admin dashboard pages to users with the admin role. */}
         <Route element={<ProtectedRoute roles={['admin']} />}>
-          <Route path='/admin' element={<DashboardLayout role='admin' />}>
-          </Route>
-
+          <Route path='/admin' element={<DashboardLayout role='admin' />}/>
         </Route>
+
+    
       </Routes>
 
     </>
   )
 }
 
-export default App
+export default App;
  
