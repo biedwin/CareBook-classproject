@@ -70,8 +70,8 @@ function Register() {
             <strong>I'm a patient</strong>
             <span>Book and pay for appointments</span>
           </label>
-           <label className={isDoctor ? 'on' : ''} checked={isDoctor} onChange={update}>
-            <input type="radio" name="role" value={"doctor"} />
+           <label className={isDoctor ? 'on' : ''} >
+            <input type="radio" name="role" value={"doctor"} checked={isDoctor} onChange={update} />
             <strong>I'm a doctor</strong>
             <span>Needs admins approval</span>
           </label>

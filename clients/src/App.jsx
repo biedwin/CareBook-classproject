@@ -12,7 +12,7 @@ import ForgotPassword from './pages/ForgotPassword'
 import HomePage from './pages/Home'
 import AdminDashboard from './pages/Dashboards/AdminDashboard'
 import  { PatientAppointments, PatientNotes, PatientOverview, PatientPayments } from './pages/Dashboards/PatientDashboard.jsx'
-import DoctorDashboard from './pages/Dashboards/DoctorDashboard'
+import  { DoctorEarnings, DoctorOverview, DoctorProfilePage, DoctorSchedule } from './pages/Dashboards/DoctorDashboard'
 import { useAuth } from './context/AuthContext'
 import ProtectedRoute  from "./components/ProtectedRoute"
 import DashboardLayout from './pages/Dashboards/layout/DashboardLayout.jsx'
@@ -71,7 +71,10 @@ return (
         {/* Restricts all doctor dashboard pages to users with the doctor role. */}
         <Route element={<ProtectedRoute roles={['doctor']} />}>
           <Route path='/doctor' element={<DashboardLayout role='doctor' />}>
-
+              <Route index element={<DoctorOverview/>}/>
+             <Route path="schedule" element={<DoctorSchedule />}/>
+             <Route path="profile"element={<DoctorProfilePage/>}/>
+             <Route path="earnings" element={<DoctorEarnings />}/>
           </Route>
 
         </Route>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CiCalendar } from "react-icons/ci";
-import { clinicNow, formatDate } from '../../labels.js';
+import { clinicNow, formatDate } from '../../../labels.js';
 import { FaArrowRight } from "react-icons/fa";
 
 // Building blocks shared by the three dashboards.

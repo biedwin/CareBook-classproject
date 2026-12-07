@@ -7,7 +7,7 @@ import SlotPicker from '../../components/SlotPicker.jsx';
 import Avatar from '../../components/Avatar.jsx';
 import {
   PageHead, StatGrid, Stat, Panel, PanelLink, Pill, Empty, Segmented, ErrorNote, ConfirmButton,
-} from  '../layouts/parts.jsx'
+} from  './layout/parts.jsx'
 import {
   APPOINTMENT_STATUS, PAYMENT_STATUS, VISIT_LABELS, clinicNow, formatDate, formatTime, greeting,
   isUpcoming, nairaFromKobo, relativeDay, timeRange,

@@ -35,7 +35,7 @@ const ASIDEMENUS = {
         heading: "Doctor workspace",
         items: [
              {to: "/doctor", label: "Overview", icon: CiHome},
-            {to: "/doctors/schedule", label: "Schedule", icon: CiCalendar},
+            {to: "/doctor/schedule", label: "Schedule", icon: CiCalendar},
             {to: "/doctor/profile", label: "Profile & availability", icon: FaRegClock},
               {to: "/doctor/notes", label: "Visit notes", icon: BsFileEarmarkTextFill},
             {to: "/doctor/earnings", label: "Earnings", icon: GiMoneyStack },
@@ -57,7 +57,7 @@ const ASIDEMENUS = {
 
 const ROLE_LABEL = {
     patient: "Patient",
-    doctors: "Doctor",
+    doctor: "Doctor",
     admin: "Administrator"
 }
 function DashboardLayout({role}) {
