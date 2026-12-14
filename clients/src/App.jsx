@@ -7,7 +7,7 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import NotFound from './pages/NotFound'
 import ResetPassword from './pages/ResetPassword'
-import DoctorProfile from './pages/DoctorProfile'
+import DoctorProfile from './pages/DoctorProfile.jsx'
 import ForgotPassword from './pages/ForgotPassword'
 import HomePage from './pages/Home'
 // import AdminDashboard from './pages/Dashboards/AdminDashboard'
@@ -46,6 +46,7 @@ return (
         <Route element={<PublicLayout />}>
           <Route path='/' element={<HomePage />} />
           <Route path='/doctors' element={<Doctors />} />
+          <Route path='/doctors/:id' element={<DoctorProfile />} />
           <Route path='/login' element={<Login />} />
           <Route path='/register' element={<Register />} />
           <Route path='/forgot-password' element={<ForgotPassword />} />
