@@ -17,6 +17,7 @@ import { useAuth } from './context/AuthContext'
 import ProtectedRoute  from "./components/ProtectedRoute"
 import DashboardLayout from './pages/Dashboards/layout/DashboardLayout.jsx'
 import Doctors from './pages/Doctors.jsx';
+import { AdminAppointments, AdminDoctors, AdminOverview, AdminPayments, AdminUsers } from './pages/Dashboards/AdminDashboard.jsx';
 
 
 function DashboardRedirect() {
@@ -83,10 +84,19 @@ return (
 
         {/* Restricts all admin dashboard pages to users with the admin role. */}
         <Route element={<ProtectedRoute roles={['admin']} />}>
-          <Route path='/admin' element={<DashboardLayout role='admin' />}/>
+          <Route path='/admin' element={<DashboardLayout role='admin' />}>
+          {/* Shows the admin dashboard overview */}
+             <Route index element={<AdminOverview/>}/>
+             {/* Let the admin review and manage doctor account */}
+             <Route path='doctors' element={<AdminDoctors />}/>
+             {/* Let's the admin manage user accounts */}
+             <Route path='users' element={<AdminUsers />}/>
+             {/* Let's the admin reveiew and manage appointments */}
+             <Route path='appointments' element={<AdminAppointments />}/>
+             {/* Let admin review and manage payments */}
+             <Route path='payments' element={<AdminPayments />}/>
+             </Route>
         </Route>
-
-    
       </Routes>
 
     </>
