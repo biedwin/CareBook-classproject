@@ -14,7 +14,7 @@ const app = express();
 const PORT = process.env.PORT || 8000;
 
 app.use(cors({
-    origin: process.env.CLIENT_URL || 'http://loalhost:5173'
+    origin: process.env.CLIENT_URL || 'http://localhost:5173'
 }));
 
 app.use(express.json());
@@ -26,13 +26,13 @@ app.use("/api/auth", authRoutes);
 app.use("/api/doctors", doctorRoutes);
 
 //This routes will handle all doctors appointments
-app.use("api/appointments", appointmentRoutes);
+app.use("/api/appointments", appointmentRoutes);
 
 // this route will handle all admin endpoints
 app.use("/api/admin", adminRoutes);
 
 // this route will handle all payment endpoint
-app.use("api/payments", paymentRoutes);
+app.use("/api/payments", paymentRoutes);
 //test home route
 app.get("/", (req, res) => res.json("Hellooo"))
 app.get("/users", (req, res) => res.json("Users loading..."))
