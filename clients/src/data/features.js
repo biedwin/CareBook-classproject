@@ -5,8 +5,7 @@ import { AiOutlineSafety } from "react-icons/ai";
 export const FEATURES = [
     {
         id: "1",
-        Icon: 
-        FaSearch ,
+        Icon: FaSearch ,
         title: "Find a verified doctor",
         tone: "green",
         description: "Every doctor gives their MDCN license number, and our team approves them before they appear in search."

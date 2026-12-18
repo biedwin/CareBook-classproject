@@ -18,6 +18,8 @@ import ProtectedRoute  from "./components/ProtectedRoute"
 import DashboardLayout from './pages/Dashboards/layout/DashboardLayout.jsx'
 import Doctors from './pages/Doctors.jsx';
 import { AdminAppointments, AdminDoctors, AdminOverview, AdminPayments, AdminUsers } from './pages/Dashboards/AdminDashboard.jsx';
+import PaymentReturn from './pages/PaymentReturn.jsx';
+import Receipt from './pages/Receipt.jsx';
 
 
 function DashboardRedirect() {
@@ -58,6 +60,8 @@ return (
           </Route>
           {/* Restricts payment returns and receipts to signed-in patients. */}
           <Route element={<ProtectedRoute roles={['patient']} />}>
+            <Route path='/payment/return' element={<PaymentReturn />} />
+            <Route path='/payment/receipt/:id' element={<Receipt />} />
           </Route>
           <Route path='*' element={<NotFound />} />
         </Route>
@@ -66,7 +70,7 @@ return (
         <Route element={<ProtectedRoute roles={['patient']} />}>
           <Route path='/patient' element={<DashboardLayout role='patient' />}>
              <Route index element={<PatientOverview />}/>
-             <Route path="appointmenst" element={<PatientAppointments />}/>
+             <Route path="appointments" element={<PatientAppointments />}/>
              <Route path="notes"element={<PatientNotes/>}/>
              <Route path="payments" element={<PatientPayments />}/>
           </Route>

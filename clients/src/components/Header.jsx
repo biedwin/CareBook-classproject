@@ -12,7 +12,7 @@ function Header() {
   return (
     <header>
         <div className='logo'>
-          <FaPlusSquare />
+          <FaPlusSquare  size={40}/>
          <Link to={"/"} className='logo-brand'>CareBook</Link>
          <button className="menu-toggle" type='button' onClick={() => setOpen(!open)}>
             <span className={`menu-icon ${open ? 'open' : ''}`}>

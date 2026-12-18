@@ -29,9 +29,9 @@ const ASIDEMENUS = {
         items: [
             {to: "/patient", label: "Overview", icon: CiHome},
             {to: "/doctors", label: "Find the doctor", icon: FaSearch},
-            {to: "/patient/appointment", label: "My appointments", icon: CiCalendar},
+            {to: "/patient/appointments", label: "My appointments", icon: CiCalendar},
             {to: "/patient/notes", label: "Visit notes", icon: BsFileEarmarkTextFill},
-            {to: "/patient/payment", label: "Payment", icon: MdOutlinePayment},
+            {to: "/patient/payments", label: "Payment", icon: MdOutlinePayment},
         ]
     },
     doctor: {
@@ -47,7 +47,7 @@ const ASIDEMENUS = {
     admin: {
         heading: "Admin",
         items: [
-             {to: "/admin", label: "Overview", icon:  CiHome },
+            {to: "/admin", label: "Overview", icon:  CiHome },
             {to: "/admin/doctors", label: "Doctor approval", icon: FaStethoscope, notificationBadge: "pendingDoctors" },
             {to: "/admin/users", label: "Users", icon: FiUsers},
             {to: "/admin/appointments", label: "Appointments", icon: CiCalendar},
